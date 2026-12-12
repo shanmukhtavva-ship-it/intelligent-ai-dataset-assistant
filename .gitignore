@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Environment variables & Secrets
+.env
+.env.local
+
+# Vector stores & local runtime artifacts
+vectorstore_index/
+logs/
+*.log
+data/uploads/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# HuggingFace / Pytest cache
+.pytest_cache/
+.cache/

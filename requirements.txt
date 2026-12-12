@@ -1,0 +1,28 @@
+# Core Web UI & Data
+streamlit>=1.38.0
+pandas>=2.2.0
+numpy>=1.26.0
+plotly>=5.22.0
+
+# LangChain & Groq Open-Weight LLM Integration
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-groq>=0.2.0
+langchain-huggingface>=0.1.0
+groq>=0.11.0
+
+# Embeddings, Reranking & Vector Store
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+
+# PDF Processing
+pymupdf>=1.24.0
+
+# RAG Evaluation
+ragas>=0.2.0
+datasets>=2.19.0
+
+# Configuration & Testing
+python-dotenv>=1.0.1
+pytest>=8.0.0

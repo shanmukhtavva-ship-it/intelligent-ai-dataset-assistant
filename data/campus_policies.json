@@ -1,0 +1,36 @@
+{
+  "institution": "Horizon University",
+  "document_title": "Academic & Campus Policies 2026",
+  "policies": [
+    {
+      "policy_id": "POL-01",
+      "category": "Grading Scale",
+      "title": "10-Point CGPA Grading System",
+      "details": "Horizon University follows a 10-point absolute and relative grading scale: O (Outstanding, 90-100 marks, 10 grade points), A+ (80-89, 9 points), A (70-79, 8 points), B+ (60-69, 7 points), B (50-59, 6 points), C (40-49, 5 points), and F (Fail, below 40 marks, 0 points)."
+    },
+    {
+      "policy_id": "POL-02",
+      "category": "Internships",
+      "title": "Summer Industry Internship Credit Policy",
+      "details": "An approved 6-to-8-week summer industry internship carries 4 academic credits in the final year. Students must submit an official completion certificate, weekly mentor logs, and deliver a project viva presentation before the departmental panel."
+    },
+    {
+      "policy_id": "POL-03",
+      "category": "Anti-Ragging",
+      "title": "Zero-Tolerance Anti-Ragging Policy",
+      "details": "Ragging in any physical, verbal, or online form is strictly prohibited under UGC regulations. Proven offenses lead to immediate suspension, expulsion, and filing of an FIR. Students can report incidents 24/7 via the confidential helpline 1800-180-5522."
+    },
+    {
+      "policy_id": "POL-04",
+      "category": "Academic Integrity",
+      "title": "Plagiarism and AI Usage in Assignments",
+      "details": "Final-year project reports and theses must maintain a Turnitin similarity index below 15%. Students using AI coding assistants must disclose tool usage in the Methodology section and understand every line of submitted code during viva."
+    },
+    {
+      "policy_id": "POL-05",
+      "category": "Graduation",
+      "title": "BCA Degree Graduation Requirements",
+      "details": "To graduate with a BCA degree, a student must complete 132 total credits across 6 semesters, maintain a minimum cumulative CGPA of 5.0, clear all core and laboratory courses, and obtain a No-Dues clearance from the Library, Hostel, and Accounts departments."
+    }
+  ]
+}

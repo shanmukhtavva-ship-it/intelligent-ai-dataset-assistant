@@ -202,3 +202,5 @@ Capture the following 5 screenshots while running `streamlit run app.py` and sav
    - Connect your GitHub repo at `share.streamlit.io`.
    - Set **Main file path** to `app.py`.
    - Add `GROQ_API_KEY` under **App Settings → Secrets** (`GROQ_API_KEY = "gsk_..."`).
+#   i n t e l l i g e n t - a i - d a t a s e t - a s s i s t a n t  
+ 

@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import pymupdf
-import pytest
 
 from ingestion.chunker import DocumentChunker
 from ingestion.loader import DatasetLoader

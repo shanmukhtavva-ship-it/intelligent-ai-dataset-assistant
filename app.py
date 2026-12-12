@@ -12,7 +12,6 @@ import streamlit as st
 from config import (
     AVAILABLE_GROQ_MODELS,
     DATA_DIR,
-    DEFAULT_LLM_MODEL,
     GROQ_API_KEY,
     MIN_SEMANTIC_SIMILARITY,
     REFUSAL_MESSAGE,

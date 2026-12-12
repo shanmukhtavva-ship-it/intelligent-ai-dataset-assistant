@@ -18,10 +18,7 @@ class EmbeddingEngine:
         self.model_name = model_name
         logger.info("Loading SentenceTransformer model: %s", model_name)
         self.model = SentenceTransformer(model_name)
-        if hasattr(self.model, "get_embedding_dimension"):
-            self.dimension = self.model.get_embedding_dimension()
-        else:
-            self.dimension = self.model.get_sentence_embedding_dimension()
+        self.dimension = self.model.get_embedding_dimension()
 
     def embed_documents(self, texts: List[str], batch_size: int = 32) -> np.ndarray:
         """Encode a list of document chunks into float32 L2-normalized vectors."""

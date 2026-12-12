@@ -6,7 +6,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import faiss
-import numpy as np
 from langchain_core.documents import Document
 
 from config import VECTORSTORE_DIR

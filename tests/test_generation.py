@@ -6,7 +6,7 @@ from langchain_core.documents import Document
 
 from config import REFUSAL_MESSAGE
 from embeddings.embedder import EmbeddingEngine
-from generation.llm_client import GroundedRAGGenerator
+from generation.llm_client import GroundedRAGGenerator, format_groq_error
 from retrieval.retriever import HybridRerankRetriever
 from vectorstore.faiss_store import FAISSVectorStore
 
@@ -65,3 +65,8 @@ def test_grounded_answer_and_followup_contextualization():
     assert "September 30" in res.answer
     assert "[Source 1]" in res.answer
     assert res.standalone_query == "What is the deadline for the Merit Scholarship?"
+
+
+def test_format_groq_error_for_invalid_api_key():
+    message = format_groq_error(Exception("Error code: 401 - Invalid API Key"))
+    assert "Invalid Groq API key" in message

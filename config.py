@@ -25,7 +25,14 @@ VECTORSTORE_DIR.mkdir(parents=True, exist_ok=True)
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
 # API & LLM Configuration
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+_groq_api_key = os.getenv("GROQ_API_KEY", "").strip()
+_placeholder_keys = {"", "your_groq_api_key_here", "gsk_your_actual_key_here"}
+GROQ_API_KEY = (
+    ""
+    if _groq_api_key.lower() in _placeholder_keys
+    or _groq_api_key.lower().startswith("gsk_your")
+    else _groq_api_key
+)
 DEFAULT_LLM_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 AVAILABLE_GROQ_MODELS = [
     "llama-3.3-70b-versatile",

@@ -1,6 +1,5 @@
 """Streamlit application for Intelligent AI Dataset Assistant – Advanced RAG Chatbot."""
 
-import os
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -209,7 +208,13 @@ init_session_state()
 
 
 def get_active_api_key() -> str:
-    return (st.session_state.custom_api_key or GROQ_API_KEY or os.getenv("GROQ_API_KEY", "")).strip()
+    custom_key = (st.session_state.custom_api_key or "").strip()
+    if custom_key and custom_key.lower() not in {
+        "your_groq_api_key_here",
+        "gsk_your_actual_key_here",
+    }:
+        return custom_key
+    return GROQ_API_KEY
 
 
 def ingest_paths(paths: List[Path]) -> List[IngestionStats]:
@@ -359,12 +364,13 @@ with st.sidebar:
         st.success("Groq API Key loaded from `.env`", icon="🔐")
     else:
         st.warning("No `GROQ_API_KEY` in `.env`", icon="🔑")
-        st.session_state.custom_api_key = st.text_input(
-            "Enter Groq API Key (session only)",
-            value=st.session_state.custom_api_key,
-            type="password",
-            placeholder="gsk_...",
-        )
+    st.session_state.custom_api_key = st.text_input(
+        "Groq API Key (session override)",
+        value=st.session_state.custom_api_key,
+        type="password",
+        placeholder="gsk_...",
+        help="Enter a valid Groq key without saving it to GitHub.",
+    )
 
     selected_model = st.selectbox("Open-Weight LLM (Groq)", AVAILABLE_GROQ_MODELS, index=0)
     use_reranker = st.toggle("Cross-Encoder Reranking", value=True)

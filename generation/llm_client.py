@@ -39,6 +39,18 @@ If the latest question is already self-contained, return it unchanged.
 Return ONLY the rewritten standalone question, with no explanation."""
 
 
+def format_groq_error(exc: Exception) -> str:
+    """Convert common Groq API failures into actionable user-facing messages."""
+    message = str(exc).lower()
+    if "401" in message or "invalid_api_key" in message or "invalid api key" in message:
+        return "Invalid Groq API key. Check the key in Groq Console and enter it again in the sidebar."
+    if "404" in message and "model" in message:
+        return "The selected Groq model is unavailable or not enabled for this API key."
+    if "429" in message or "rate limit" in message:
+        return "Groq rate limit reached. Wait a moment and try again."
+    return f"Groq API request failed: {exc}"
+
+
 @dataclass
 class GenerationResult:
     """Complete RAG pipeline output including answer, citations, and telemetry."""
@@ -181,12 +193,16 @@ class GroundedRAGGenerator:
         )
 
         t_gen = time.perf_counter()
-        response = llm.invoke(
-            [
-                SystemMessage(content=STRICT_SYSTEM_PROMPT),
-                HumanMessage(content=user_prompt),
-            ]
-        )
+        try:
+            response = llm.invoke(
+                [
+                    SystemMessage(content=STRICT_SYSTEM_PROMPT),
+                    HumanMessage(content=user_prompt),
+                ]
+            )
+        except Exception as exc:
+            logger.error("Groq generation failed: %s", exc)
+            raise RuntimeError(format_groq_error(exc)) from exc
         generation_ms = (time.perf_counter() - t_gen) * 1000.0
 
         raw_answer = str(response.content).strip()
